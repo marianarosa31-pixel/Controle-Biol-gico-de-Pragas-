@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle Biológico de Pragas</title>
+    <style>
+        :root {
+            --bg-color: #f4f9f4;
+            --card-bg: #ffffff;
+            --text-color: #2c3e50;
+            --primary-color: #27ae60;
+            --accent-color: #2e7d32;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #121812;
+            --card-bg: #1e251f;
+            --text-color: #ecf0f1;
+            --primary-color: #2ecc71;
+            --accent-color: #81c784;
+            --shadow: rgba(0, 0, 0, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        header {
+            max-width: 800px;
+            margin: 40px auto 20px auto;
+            text-align: center;
+            position: relative;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+
+        .theme-toggle {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .theme-toggle:hover {
+            background: var(--accent-color);
+        }
+
+        main {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px var(--shadow);
+            border-left: 5px solid var(--primary-color);
+        }
+
+        p {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .highlight {
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <button class="theme-toggle" id="themeBtn">Alternar Modo</button>
+        <h1>Controle Biológico de Pragas</h1>
+    </header>
+
+    <main>
+        <article class="card">
+            <p>O <strong>controle biológico de pragas</strong> é um método sustentável que utiliza inimigos naturais (<span class="highlight">predadores e parasitoides</span>) ou microrganismos (<span class="highlight">fungos, bactérias e vírus</span>) para controlar insetos, ácaros e doenças nas plantações.</p>
+            
+            <p>Ele reduz drasticamente a dependência de defensivos químicos sintéticos e ajuda a preservar o equilíbrio essencial do ecossistema agrícola.</p>
+        </article>
+    </main>
+
+    <footer>
+        <p>Cultivando um futuro mais verde e equilibrado.</p>
+    </footer>
+
+    <script>
+        const themeBtn = document.getElementById('themeBtn');
+        const currentTheme = localStorage.getItem('theme') || 'light';
+
+        // Define o tema inicial baseado no histórico do usuário
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        themeBtn.textContent = currentTheme === 'dark' ? 'Modo Claro' : 'Modo Escuro';
+
+        // Função para alternar o tema
+        themeBtn.addEventListener('click', () => {
+            let theme = document.documentElement.getAttribute('data-theme');
+            let newTheme = theme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            
+            themeBtn.textContent = newTheme === 'dark' ? 'Modo Claro' : 'Modo Escuro';
+        });
+    </script>
+</body>
+</html>
